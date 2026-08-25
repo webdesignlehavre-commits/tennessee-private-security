@@ -1,0 +1,470 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tennessee Private Security</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128737;</text></svg>">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{--gold:#D4AF37;--dark:#0a0a0f;--darker:#050508;--navy:#0d1b2a;--blue:#1b2838;--text:#e0e0e0;--text-dim:#888;--border:#1a2a3a;--red:#ff0040;--green:#00ff41}
+    body{background:var(--dark);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden}
+    a{color:var(--gold);text-decoration:none}
+    nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(10,10,15,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:15px 40px;display:flex;justify-content:space-between;align-items:center}
+    .logo{font-family:'Orbitron',monospace;font-size:1.3em;font-weight:900;color:var(--gold)}
+    .logo span{color:#fff}
+    .nav-links{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+    .nav-links a,.nav-links button{color:var(--text);font-size:0.82em;font-weight:500;transition:color 0.3s;cursor:pointer;background:none;border:none;font-family:'Inter',sans-serif}
+    .nav-links a:hover,.nav-links button:hover{color:var(--gold)}
+    .nav-btn{background:var(--gold)!important;color:#000!important;padding:8px 18px;border-radius:6px;font-weight:700!important}
+    .page{display:none;min-height:100vh;padding-top:80px}
+    .page.active{display:block}
+    .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,var(--navy) 0%,var(--dark) 50%,#0a0a1a 100%);position:relative}
+    .hero-content{position:relative;z-index:1;max-width:800px;padding:0 20px}
+    .hero-badge{display:inline-block;background:rgba(212,175,55,0.1);border:1px solid var(--gold);color:var(--gold);padding:8px 20px;border-radius:30px;font-size:0.75em;font-weight:600;letter-spacing:2px;margin-bottom:30px;text-transform:uppercase}
+    .hero h1{font-family:'Orbitron',monospace;font-size:3.2em;font-weight:900;line-height:1.1;margin-bottom:20px}
+    .gold{color:var(--gold)}
+    .hero p{font-size:1.1em;color:var(--text-dim);max-width:600px;margin:0 auto 40px;line-height:1.6}
+    .btn-primary{background:var(--gold);color:#000;padding:14px 35px;border-radius:8px;font-weight:700;display:inline-block;transition:all 0.3s}
+    .btn-primary:hover{box-shadow:0 0 30px rgba(212,175,55,0.5);color:#000}
+    .btn-secondary{border:1px solid var(--gold);color:var(--gold);padding:14px 35px;border-radius:8px;font-weight:700;display:inline-block;transition:all 0.3s}
+    .btn-secondary:hover{background:rgba(212,175,55,0.1)}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1000px;margin:-80px auto 0;position:relative;z-index:2;padding:0 20px}
+    .stat-card{background:var(--blue);border:1px solid var(--border);border-radius:12px;padding:30px;text-align:center}
+    .stat-card .number{font-family:'Orbitron',monospace;font-size:2.2em;font-weight:900;color:var(--gold)}
+    .stat-card .label{color:var(--text-dim);font-size:0.85em;margin-top:5px}
+    section{padding:80px 20px;max-width:1200px;margin:0 auto}
+    .section-title{font-family:'Orbitron',monospace;font-size:2em;font-weight:900;text-align:center;margin-bottom:15px}
+    .section-subtitle{text-align:center;color:var(--text-dim);margin-bottom:60px}
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:25px}
+    .service-card{background:var(--navy);border:1px solid var(--border);border-radius:12px;padding:35px;transition:all 0.3s}
+    .service-card:hover{border-color:var(--gold);transform:translateY(-5px)}
+    .service-card h3{font-family:'Orbitron',monospace;font-size:1em;color:var(--gold);margin:15px 0 10px}
+    .service-card p{color:var(--text-dim);font-size:0.9em;line-height:1.6}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+    .about-text h3{font-family:'Orbitron',monospace;color:var(--gold);font-size:1.5em;margin-bottom:20px}
+    .about-text p{color:var(--text-dim);line-height:1.7;margin-bottom:15px}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+    .contact-info{background:var(--navy);border:1px solid var(--border);border-radius:12px;padding:40px}
+    .contact-item{display:flex;gap:15px;margin-bottom:20px}
+    .contact-item .icon{font-size:1.5em}
+    .contact-item .text{color:var(--text-dim);font-size:0.9em}
+    .contact-item .text strong{color:var(--text)}
+    footer{background:var(--darker);border-top:1px solid var(--border);padding:40px 20px;text-align:center;margin-top:60px}
+    footer p{color:var(--text-dim);font-size:0.8em}
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:200;display:none;align-items:center;justify-content:center}
+    .modal-overlay.active{display:flex}
+    .modal{background:var(--navy);border:1px solid var(--border);border-radius:12px;padding:40px;max-width:400px;width:90%}
+    .modal h3{font-family:'Orbitron',monospace;color:var(--gold);text-align:center;margin-bottom:20px}
+    .form-group{margin-bottom:12px}
+    .form-group label{display:block;color:var(--text-dim);font-size:0.75em;margin-bottom:5px;font-family:'Orbitron',monospace}
+    .form-group input,.form-group textarea,.form-group select{width:100%;background:var(--dark);border:1px solid var(--border);color:var(--text);padding:10px 15px;border-radius:8px;font-family:'Inter',sans-serif;font-size:0.9em}
+    .form-group input:focus,.form-group textarea:focus{border-color:var(--gold);outline:none}
+    .error-msg{color:var(--red);text-align:center;font-size:0.85em;margin-bottom:15px}
+    .msg-container{max-width:900px;margin:40px auto;padding:0 20px}
+    .msg-box{background:var(--navy);border:1px solid var(--border);border-radius:12px;padding:30px}
+    .msg-box h3{font-family:'Orbitron',monospace;color:var(--gold);margin-bottom:20px}
+    .msg-list{max-height:500px;overflow-y:auto;padding:15px;background:var(--darker);border-radius:8px;margin-bottom:20px}
+    .msg-item{padding:15px;border-bottom:1px solid var(--border);display:flex;gap:15px;align-items:flex-start}
+    .msg-item:last-child{border-bottom:none}
+    .msg-avatar{width:35px;height:35px;border-radius:50%;border:1px solid var(--gold);background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:0.8em;flex-shrink:0}
+    .msg-body{flex:1}
+    .msg-header{display:flex;justify-content:space-between;margin-bottom:5px}
+    .msg-user{color:var(--gold);font-family:'Orbitron',monospace;font-size:0.85em}
+    .msg-time{color:var(--text-dim);font-size:0.7em}
+    .msg-content{color:var(--text);font-size:0.9em;line-height:1.5}
+    .msg-delete{background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:0.8em;float:right}
+    .msg-delete:hover{color:var(--red)}
+    .msg-input-box{display:flex;gap:10px}
+    .msg-input-box input{flex:1;background:var(--dark);border:1px solid var(--border);color:var(--text);padding:12px 15px;border-radius:8px;font-size:0.9em}
+    .msg-input-box input:focus{border-color:var(--gold);outline:none}
+    .msg-send{background:var(--gold);color:#000;border:none;padding:12px 25px;border-radius:8px;font-weight:700;cursor:pointer}
+    .admin-grid{max-width:1100px;margin:40px auto;padding:0 20px}
+    .admin-section{background:var(--navy);border:1px solid var(--border);border-radius:12px;padding:25px;margin-bottom:20px}
+    .admin-section h3{font-family:'Orbitron',monospace;color:var(--gold);margin-bottom:20px;font-size:1em}
+    .admin-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .btn-save{background:var(--gold);color:#000;border:none;padding:10px 25px;border-radius:8px;font-weight:700;cursor:pointer;font-family:'Orbitron',monospace;font-size:0.85em}
+    .btn-danger{background:var(--red);color:#fff;border:none;padding:8px 15px;border-radius:6px;cursor:pointer;font-size:0.8em}
+    .admin-stat{display:inline-block;background:var(--dark);border:1px solid var(--border);border-radius:8px;padding:12px 20px;margin:5px}
+    .admin-stat .num{font-family:'Orbitron',monospace;color:var(--gold);font-size:1.3em;font-weight:700}
+    .admin-stat .lbl{color:var(--text-dim);font-size:0.75em}
+    .user-item{display:flex;justify-content:space-between;align-items:center;padding:10px 15px;background:var(--dark);border-radius:8px;margin-bottom:8px}
+    @media(max-width:768px){.stats{grid-template-columns:repeat(2,1fr);margin-top:-60px}.about-grid,.contact-grid,.admin-row{grid-template-columns:1fr}.hero h1{font-size:2em}nav{padding:10px 15px}.nav-links{gap:10px}}
+    ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--dark)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">TPS <span>SECURITY</span></div>
+    <div class="nav-links">
+      <a href="#" onclick="showPage('home')">Accueil</a>
+      <a href="#" onclick="showPage('home');setTimeout(()=>document.getElementById('services-section').scrollIntoView(),100)">Services</a>
+      <a href="#" onclick="showPage('home');setTimeout(()=>document.getElementById('about-section').scrollIntoView(),100)">A propos</a>
+      <a href="#" onclick="showPage('home');setTimeout(()=>document.getElementById('contact-section').scrollIntoView(),100)">Contact</a>
+      <div id="nav-auth"></div>
+    </div>
+  </nav>
+  <!-- HOME PAGE -->
+  <div class="page active" id="page-home">
+    <div class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">&#128737; Protection & Surveillance</div>
+        <h1 id="hero-title">VOTRE <span class="gold">SECURITE</span> EST NOTRE <span class="gold">PRIORITE</span></h1>
+        <p id="hero-text"></p>
+        <div style="display:flex;gap:15px;justify-content:center;flex-wrap:wrap">
+          <a href="#services-section" class="btn-primary">NOS SERVICES</a>
+          <a href="#contact-section" class="btn-secondary">NOUS CONTACTER</a>
+        </div>
+      </div>
+    </div>
+    <div class="stats" id="stats-bar"></div>
+    <section id="services-section">
+      <div class="section-title">NOS <span class="gold">SERVICES</span></div>
+      <div class="section-subtitle">Des solutions de securite adaptees a chaque besoin</div>
+      <div class="services-grid" id="services-grid"></div>
+    </section>
+    <section id="about-section">
+      <div class="about-grid">
+        <div class="about-text">
+          <h3>A PROPOS DE NOUS</h3>
+          <p id="about-text"></p>
+          <p><strong class="gold">&#128205; Zones d'intervention :</strong></p>
+          <p id="zones-text"></p>
+        </div>
+        <div style="background:var(--navy);border:1px solid var(--border);border-radius:12px;padding:40px;text-align:center">
+          <div style="font-size:8em;filter:drop-shadow(0 0 20px rgba(212,175,55,0.3))">&#128737;</div>
+          <div style="font-family:'Orbitron',monospace;color:var(--gold);font-size:1.2em;font-weight:700;margin-top:15px">TENNESSEE PRIVATE SECURITY</div>
+          <p style="color:var(--text-dim);margin-top:10px;font-size:0.85em">Licence <span id="license-text"></span></p>
+        </div>
+      </div>
+    </section>
+    <section id="contact-section">
+      <div class="section-title">NOUS <span class="gold">CONTACTER</span></div>
+      <div class="section-subtitle">Disponible 24h/24 pour vos besoins en securite</div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3 style="font-family:'Orbitron',monospace;color:var(--gold);margin-bottom:20px">INFORMATIONS</h3>
+          <div class="contact-item"><span class="icon">&#128205;</span><div class="text"><strong>Adresse</strong><br><span id="addr-text"></span></div></div>
+          <div class="contact-item"><span class="icon">&#128222;</span><div class="text"><strong>Telephone</strong><br><span id="phone-text"></span></div></div>
+          <div class="contact-item"><span class="icon">&#128231;</span><div class="text"><strong>Email</strong><br><span id="email-text"></span></div></div>
+          <div class="contact-item"><span class="icon">&#128337;</span><div class="text"><strong>Horaires</strong><br>24h/24 - 7j/7</div></div>
+          <div class="contact-item"><span class="icon">&#128680;</span><div class="text"><strong>Urgence</strong><br><span id="emergency-text"></span></div></div>
+        </div>
+        <div style="background:var(--navy);border:1px solid var(--border);border-radius:12px;padding:40px">
+          <h3 style="font-family:'Orbitron',monospace;color:var(--gold);margin-bottom:20px">DEMANDE DE DEVIS</h3>
+          <div class="form-group"><label>NOM</label><input type="text" placeholder="Votre nom..."></div>
+          <div class="form-group"><label>EMAIL</label><input type="email" placeholder="Votre email..."></div>
+          <div class="form-group"><label>TELEPHONE</label><input type="tel" placeholder="Votre telephone..."></div>
+          <div class="form-group"><label>MESSAGE</label><textarea placeholder="Decrivez vos besoins..."></textarea></div>
+          <button class="btn-save" style="width:100%">ENVOYER</button>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div class="logo" style="font-family:'Orbitron',monospace;font-size:1.5em;color:var(--gold)">TPS <span style="color:#fff">SECURITY</span></div>
+      <p style="margin-top:10px">&copy; 2026 Tennessee Private Security. Tous droits reserves.</p>
+      <p style="margin-top:5px">Licence <span id="license-footer"></span> | Downsend, Tennessee</p>
+    </footer>
+  </div>
+  <!-- MESSAGERIE PAGE -->
+  <div class="page" id="page-messages">
+    <div class="msg-container">
+      <h2 style="font-family:'Orbitron',monospace;color:var(--gold);margin-bottom:30px">&#128172; MESSAGERIE SECURISEE</h2>
+      <div class="msg-box">
+        <h3>&#128172; Canal General</h3>
+        <div class="msg-list" id="msg-list">
+          <p style="color:var(--text-dim);text-align:center;padding:30px">Connecte-toi pour voir les messages</p>
+        </div>
+        <div class="msg-input-box" id="msg-input-box" style="display:none">
+          <input type="text" id="msg-input" placeholder="Ecrire un message..." maxlength="500">
+          <button class="msg-send" onclick="sendMessage()">ENVOYER</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PAGE -->
+  <div class="page" id="page-admin">
+    <div class="admin-grid">
+      <h2 style="font-family:'Orbitron',monospace;color:var(--gold);margin-bottom:30px">&#9881; PANEL ADMIN</h2>
+
+      <div class="admin-section">
+        <h3>&#128200; STATISTIQUES</h3>
+        <div id="admin-stats"></div>
+      </div>
+
+      <div class="admin-section">
+        <h3>&#127912; MODIFIER LE SITE</h3>
+        <div class="admin-row">
+          <div class="form-group"><label>TITRE HERO</label><input type="text" id="admin-hero-title"></div>
+          <div class="form-group"><label>TEXTE HERO</label><input type="text" id="admin-hero-text"></div>
+        </div>
+        <div class="admin-row">
+          <div class="form-group"><label>ADRESSE</label><input type="text" id="admin-address"></div>
+          <div class="form-group"><label>TELEPHONE</label><input type="text" id="admin-phone"></div>
+        </div>
+        <div class="admin-row">
+          <div class="form-group"><label>EMAIL</label><input type="text" id="admin-email"></div>
+          <div class="form-group"><label>URGENCE</label><input type="text" id="admin-emergency"></div>
+        </div>
+        <div class="admin-row">
+          <div class="form-group"><label>LICENCE</label><input type="text" id="admin-license"></div>
+          <div class="form-group"><label>ZONES</label><input type="text" id="admin-zones"></div>
+        </div>
+        <div class="admin-row">
+          <div class="form-group"><label>A PROPOS</label><textarea id="admin-about"></textarea></div>
+        </div>
+        <div class="admin-row">
+          <div class="form-group"><label>STATS ANNEES</label><input type="text" id="admin-s-years"></div>
+          <div class="form-group"><label>STATS AGENTS</label><input type="text" id="admin-s-agents"></div>
+        </div>
+        <div class="admin-row">
+          <div class="form-group"><label>STATS CLIENTS</label><input type="text" id="admin-s-clients"></div>
+          <div class="form-group"><label>STATS DISPONIBLE</label><input type="text" id="admin-s-avail"></div>
+        </div>
+        <button class="btn-save" onclick="saveSiteContent()">SAUVEGARDER LE SITE</button>
+      </div>
+
+      <div class="admin-section">
+        <h3>&#128101; UTILISATEURS</h3>
+        <div id="admin-users"></div>
+      </div>
+
+      <div class="admin-section">
+        <h3>&#128229; SAUVEGARDE</h3>
+        <div style="display:flex;gap:15px;flex-wrap:wrap">
+          <button class="btn-save" onclick="downloadBackup()">TELECHARGER BACKUP</button>
+          <label class="btn-save" style="cursor:pointer">RESTAURER BACKUP<input type="file" accept=".json" style="display:none" onchange="restoreBackup(event)"></label>
+          <button class="btn-save" onclick="loadSiteContent()" style="background:var(--green);color:#000">RELOAD</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal">
+      <h3>&#128274; CONNEXION</h3>
+      <div class="error-msg" id="login-error"></div>
+      <div id="login-form-steam">
+        <div class="form-group"><label>PSEUDO STEAM</label><input type="text" id="login-username" placeholder="Ton pseudo Steam..."></div>
+        <button class="btn-save" style="width:100%;margin-top:10px" onclick="steamLogin()">SE CONNECTER AVEC STEAM</button>
+      </div>
+      <div style="text-align:center;margin:15px 0;color:var(--text-dim);font-size:0.8em">ou</div>
+      <div class="form-group"><label>CODE ADMIN</label><input type="password" id="login-admin-code" placeholder="Code admin..." maxlength="10"></div>
+      <button class="btn-save" style="width:100%;margin-top:10px;background:var(--red);color:#fff" onclick="adminLogin()">PANEL ADMIN</button>
+      <p style="text-align:center;margin-top:15px;font-size:0.75em;color:var(--text-dim)"><a href="#" onclick="closeModal()" style="color:var(--text-dim)">Fermer</a></p>
+    </div>
+  </div>
+  <script>
+    let currentUser = null;
+    let siteData = {};
+
+    // === PAGES ===
+    function showPage(name) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + name).classList.add('active');
+      window.scrollTo(0, 0);
+      if (name === 'messages' && currentUser) loadMessages();
+      if (name === 'admin' && currentUser?.isAdmin) loadAdmin();
+    }
+
+    // === AUTH ===
+    async function checkAuth() {
+      const r = await fetch('/api/auth/me');
+      const d = await r.json();
+      currentUser = d.user;
+      updateNav();
+    }
+
+    function updateNav() {
+      const el = document.getElementById('nav-auth');
+      if (currentUser) {
+        el.innerHTML = `
+          <button class="nav-btn" onclick="showPage('messages')">&#128172; Messages</button>
+          ${currentUser.isAdmin ? '<button class="nav-btn" onclick="showPage(\'admin\')" style="background:var(--red);color:#fff">&#9881; Admin</button>' : ''}
+          <span style="color:var(--gold);font-size:0.8em;margin-left:5px">${currentUser.username}</span>
+          <button onclick="logout()" style="color:var(--text-dim);font-size:0.75em;background:none;border:none;cursor:pointer">deco</button>
+        `;
+      } else {
+        el.innerHTML = '<button class="nav-btn" onclick="openModal()">CONNEXION</button>';
+      }
+    }
+
+    function openModal() { document.getElementById('login-modal').classList.add('active'); }
+    function closeModal() { document.getElementById('login-modal').classList.remove('active'); document.getElementById('login-error').textContent = ''; }
+
+    async function steamLogin() {
+      const username = document.getElementById('login-username').value.trim();
+      if (!username || username.length < 2) { document.getElementById('login-error').textContent = 'Pseudo 2+ caracteres requis'; return; }
+      const r = await fetch('/api/auth/steam-login', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ username, steamId: 'steam_' + username.toLowerCase() }) });
+      const d = await r.json();
+      if (d.success) { currentUser = d.user; updateNav(); closeModal(); if (document.getElementById('page-messages').classList.contains('active')) loadMessages(); }
+      else { document.getElementById('login-error').textContent = d.error; }
+    }
+
+    async function adminLogin() {
+      const code = document.getElementById('login-admin-code').value.trim();
+      if (!code) { document.getElementById('login-error').textContent = 'Code requis'; return; }
+      const r = await fetch('/api/auth/admin', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ code }) });
+      const d = await r.json();
+      if (d.success) { currentUser = d.user; updateNav(); closeModal(); showPage('admin'); }
+      else { document.getElementById('login-error').textContent = d.error; }
+    }
+
+    async function logout() {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      currentUser = null; updateNav(); showPage('home');
+    }
+
+    document.getElementById('login-username')?.addEventListener('keydown', e => { if (e.key === 'Enter') steamLogin(); });
+    document.getElementById('login-admin-code')?.addEventListener('keydown', e => { if (e.key === 'Enter') adminLogin(); });
+
+    // === SITE CONTENT ===
+    async function loadSite() {
+      const r = await fetch('/api/site');
+      siteData = await r.json();
+      document.getElementById('hero-title').innerHTML = siteData.heroTitle || '';
+      document.getElementById('hero-text').textContent = siteData.heroText || '';
+      document.getElementById('about-text').textContent = siteData.aboutText || '';
+      document.getElementById('zones-text').textContent = siteData.zones || '';
+      document.getElementById('license-text').textContent = siteData.license || '';
+      document.getElementById('license-footer').textContent = siteData.license || '';
+      document.getElementById('addr-text').textContent = siteData.address || '';
+      document.getElementById('phone-text').textContent = siteData.phone || '';
+      document.getElementById('email-text').textContent = siteData.email || '';
+      document.getElementById('emergency-text').textContent = siteData.emergency || '';
+      document.title = siteData.siteName || 'Tennessee Private Security';
+
+      const s = siteData.stats || {};
+      document.getElementById('stats-bar').innerHTML = `
+        <div class="stat-card"><div class="number">${s.years||'15+'}</div><div class="label">Annees d'experience</div></div>
+        <div class="stat-card"><div class="number">${s.agents||'200+'}</div><div class="label">Agents qualifies</div></div>
+        <div class="stat-card"><div class="number">${s.clients||'500+'}</div><div class="label">Clients satisfaits</div></div>
+        <div class="stat-card"><div class="number">${s.availability||'24/7'}</div><div class="label">Disponibilite</div></div>
+      `;
+
+      const svc = siteData.services || [];
+      document.getElementById('services-grid').innerHTML = svc.map(s => `
+        <div class="service-card"><div style="font-size:2.5em">${s.icon}</div><h3>${s.title}</h3><p>${s.desc}</p></div>
+      `).join('');
+    }
+
+    // === MESSAGES ===
+    async function loadMessages() {
+      if (!currentUser) return;
+      document.getElementById('msg-input-box').style.display = 'flex';
+      const r = await fetch('/api/messages');
+      const msgs = await r.json();
+      const list = document.getElementById('msg-list');
+      if (msgs.length === 0) { list.innerHTML = '<p style="color:var(--text-dim);text-align:center;padding:30px">Aucun message</p>'; return; }
+      list.innerHTML = msgs.map(m => `
+        <div class="msg-item">
+          <div class="msg-avatar">${m.fromName?.charAt(0)?.toUpperCase() || '?'}</div>
+          <div class="msg-body">
+            <div class="msg-header">
+              <span class="msg-user">${m.fromName}</span>
+              <span class="msg-time">${new Date(m.createdAt).toLocaleString('fr-FR')}</span>
+            </div>
+            <div class="msg-content">${escHtml(m.content)}</div>
+          </div>
+          ${(m.from === currentUser.id || currentUser.isAdmin) ? `<button class="msg-delete" onclick="deleteMsg('${m.id}')">&#10005;</button>` : ''}
+        </div>
+      `).join('');
+      list.scrollTop = list.scrollHeight;
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById('msg-input');
+      const content = input.value.trim();
+      if (!content) return;
+      await fetch('/api/messages', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ content, to: 'all' }) });
+      input.value = '';
+      loadMessages();
+    }
+
+    async function deleteMsg(id) {
+      await fetch('/api/messages/' + id, { method: 'DELETE' });
+      loadMessages();
+    }
+
+    document.getElementById('msg-input')?.addEventListener('keydown', e => { if (e.key === 'Enter') sendMessage(); });
+
+    // === ADMIN ===
+    async function loadAdmin() {
+      if (!currentUser?.isAdmin) return;
+      const r = await fetch('/api/site');
+      siteData = await r.json();
+      document.getElementById('admin-hero-title').value = siteData.heroTitle || '';
+      document.getElementById('admin-hero-text').value = siteData.heroText || '';
+      document.getElementById('admin-address').value = siteData.address || '';
+      document.getElementById('admin-phone').value = siteData.phone || '';
+      document.getElementById('admin-email').value = siteData.email || '';
+      document.getElementById('admin-emergency').value = siteData.emergency || '';
+      document.getElementById('admin-license').value = siteData.license || '';
+      document.getElementById('admin-zones').value = siteData.zones || '';
+      document.getElementById('admin-about').value = siteData.aboutText || '';
+      const s = siteData.stats || {};
+      document.getElementById('admin-s-years').value = s.years || '';
+      document.getElementById('admin-s-agents').value = s.agents || '';
+      document.getElementById('admin-s-clients').value = s.clients || '';
+      document.getElementById('admin-s-avail').value = s.availability || '';
+
+      const users = await (await fetch('/api/admin/users')).json();
+      document.getElementById('admin-users').innerHTML = users.length === 0 ? '<p style="color:var(--text-dim)">Aucun utilisateur</p>' :
+        users.map(u => `<div class="user-item"><span>${u.username} ${u.isAdmin ? '<span style="color:var(--gold)">(ADMIN)</span>' : ''}</span><span style="color:var(--text-dim);font-size:0.75em">${new Date(u.createdAt).toLocaleDateString('fr-FR')}</span></div>`).join('');
+
+      const stats = await (await fetch('/api/admin/stats')).json();
+      document.getElementById('admin-stats').innerHTML = `
+        <div class="admin-stat"><div class="num">${stats.users}</div><div class="lbl">Utilisateurs</div></div>
+        <div class="admin-stat"><div class="num">${stats.messages}</div><div class="lbl">Messages</div></div>
+        <div class="admin-stat"><div class="num">${stats.sizeKB} KB</div><div class="lbl">Taille DB</div></div>
+      `;
+    }
+
+    async function saveSiteContent() {
+      const data = {
+        heroTitle: document.getElementById('admin-hero-title').value,
+        heroText: document.getElementById('admin-hero-text').value,
+        address: document.getElementById('admin-address').value,
+        phone: document.getElementById('admin-phone').value,
+        email: document.getElementById('admin-email').value,
+        emergency: document.getElementById('admin-emergency').value,
+        license: document.getElementById('admin-license').value,
+        zones: document.getElementById('admin-zones').value,
+        aboutText: document.getElementById('admin-about').value,
+        stats: {
+          years: document.getElementById('admin-s-years').value,
+          agents: document.getElementById('admin-s-agents').value,
+          clients: document.getElementById('admin-s-clients').value,
+          availability: document.getElementById('admin-s-avail').value
+        }
+      };
+      await fetch('/api/site', { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data) });
+      loadSite();
+      alert('Site mis a jour !');
+    }
+
+    async function downloadBackup() {
+      const r = await fetch('/api/admin/backup');
+      const blob = await r.blob();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'tps-backup.json'; a.click();
+    }
+
+    async function restoreBackup(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const text = await file.text();
+      const data = JSON.parse(text);
+      await fetch('/api/admin/restore', { method: 'POST', headers: {'Content-Type':'application/json'}, body: text });
+      loadSite(); loadAdmin(); alert('Backup restaure !');
+    }
+
+    function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+    // INIT
+    checkAuth();
+    loadSite();
+  </script>
+</body>
+</html>
